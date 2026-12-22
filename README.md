@@ -1,0 +1,20 @@
+# 道路交通安全講習｜數位互動課程入口網站
+
+本專案為道路交通安全講習系列數位互動教材的統一入口網站，方便講師在教室一鍵切換課程、列印學員 A4 防雷口袋卡，也方便學員掃碼複習。
+
+## 🌐 入口網站網址
+
+- **首頁**：[https://ntccar01.github.io/road-safety-portal/](https://ntccar01.github.io/road-safety-portal/)
+
+## 📚 目前已上線課程
+
+1. **UNIT 01｜2025–2026 交通法規新修正速覽（20 分鐘）**
+   - 互動教材：[https://ntccar01.github.io/traffic-law-2026/](https://ntccar01.github.io/traffic-law-2026/)
+   - A4 防雷口袋卡：[https://ntccar01.github.io/traffic-law-2026/2026_學員防雷口袋卡_A4列印版.html](https://ntccar01.github.io/traffic-law-2026/2026_學員防雷口袋卡_A4列印版.html)
+2. **UNIT 02｜交通法令實戰防雷攻略（50 分鐘）**
+   - 互動教材：[https://ntccar01.github.io/traffic-regulations-2026/](https://ntccar01.github.io/traffic-regulations-2026/)
+   - A4 防雷口袋卡：[https://ntccar01.github.io/traffic-regulations-2026/交通法令_學員防雷口袋卡_A4列印版.html](https://ntccar01.github.io/traffic-regulations-2026/交通法令_學員防雷口袋卡_A4列印版.html)
+
+## 🔧 日後新增課程方式
+
+只需開啟 `index.html`，在 `<script>` 頂部的 `COURSES` 陣列中新增一筆課程物件（或將既有「籌備中」課程的 `status` 改為 `"ready"` 並填入網址），推送到 GitHub 後入口網站即會自動更新卡片與統計數字。

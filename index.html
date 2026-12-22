@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>道路交通安全講習｜數位互動課程入口網站</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg-card: #162033;
+    --bg-card-hover: #1d2b44;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --amber: #f59e0b;
+    --success: #22c55e;
+    --danger: #ff5c6c;
+    --border: rgba(148, 163, 184, 0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+    background: radial-gradient(circle at 20% 10%, #1e293b 0%, #0b1120 55%, #060a14 100%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 頂部主視覺 Hero */
+  header {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.88));
+    border-bottom: 1px solid var(--border);
+    padding: 36px 24px 28px;
+  }
+  .hero-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.88rem;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  .hero-title {
+    font-size: clamp(1.8rem, 3.2vw, 2.55rem);
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+  .hero-title span { color: var(--accent); }
+  .hero-desc {
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    max-width: 680px;
+    line-height: 1.65;
+  }
+
+  /* 右側統計看板 */
+  .stats-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .stat-card {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 22px;
+    min-width: 125px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: var(--amber);
+    line-height: 1.1;
+  }
+  .stat-card:first-child .stat-num { color: var(--success); }
+  .stat-card:last-child .stat-num { color: var(--accent); }
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-top: 6px;
+  }
+
+  /* 主內容區 */
+  main {
+    flex: 1;
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 26px 24px 60px;
+  }
+
+  /* 篩選與搜尋列 */
+  .filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-btn {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 800;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover { color: #fff; border-color: var(--accent); }
+  .filter-btn.active {
+    background: var(--accent);
+    color: #0b1120;
+    border-color: transparent;
+  }
+  .search-input {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.94rem;
+    min-width: 240px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+
+  /* 課程卡片格線 */
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+  @media (max-width: 860px) { .course-grid { grid-template-columns: 1fr; } }
+
+  .course-card {
+    background: linear-gradient(155deg, var(--bg-card), #111a2c);
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .course-card.ready:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 18px 40px rgba(2, 132, 199, 0.22);
+  }
+  .course-card.coming {
+    border-style: dashed;
+    opacity: 0.78;
+    background: linear-gradient(155deg, rgba(22, 32, 51, 0.55), rgba(15, 23, 42, 0.65));
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .unit-no {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.85rem;
+    font-weight: 900;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.14);
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .status-pill {
+    font-size: 0.82rem;
+    font-weight: 900;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .status-ready { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
+  .status-coming { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+
+  .card-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .card-icon {
+    font-size: 2.2rem;
+    line-height: 1;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid var(--border);
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .card-title {
+    font-size: 1.42rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .card-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 7px;
+  }
+  .meta-tag {
+    font-size: 0.8rem;
+    color: #fcd34d;
+    background: rgba(245, 158, 11, 0.15);
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-weight: 800;
+  }
+  .card-desc {
+    color: #cbd5e1;
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+  .highlights {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .hl-chip {
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  /* 按鈕區 */
+  .card-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .btn-primary {
+    flex: 1;
+    min-width: 170px;
+    text-decoration: none;
+    text-align: center;
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    font-weight: 900;
+    font-size: 1rem;
+    padding: 11px 16px;
+    border-radius: 12px;
+    transition: all 0.2s;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+  }
+  .btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .btn-secondary {
+    text-decoration: none;
+    text-align: center;
+    background: rgba(245, 158, 11, 0.15);
+    color: #fde047;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    font-weight: 800;
+    font-size: 0.92rem;
+    padding: 11px 14px;
+    border-radius: 12px;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--amber); color: #0b1120; }
+  .btn-ghost {
+    text-decoration: none;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 11px 12px;
+    border-radius: 12px;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: #fff; }
+  .btn-disabled {
+    flex: 1;
+    text-align: center;
+    background: rgba(148, 163, 184, 0.12);
+    color: #94a3b8;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 11px 16px;
+    border-radius: 12px;
+    cursor: not-allowed;
+  }
+
+  /* 頁尾 */
+  footer {
+    border-top: 1px solid var(--border);
+    background: rgba(11, 17, 32, 0.95);
+    padding: 18px 24px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .foot-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .copy-btn {
+    background: var(--bg-card);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+  .copy-btn:hover { background: var(--accent); color: #0b1120; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">🚦 道路交通安全講習｜數位互動教材總站</div>
+      <h1 class="hero-title">道安課程講習 <span>互動入口網站</span></h1>
+      <p class="hero-desc">
+        專為「一般違規班（3 小時）」、「酒駕防制班（6 小時）」與各類道安講習打造的互動式數位教材平台。
+        點選下方單元即可直接進入課堂投影網頁、列印 A4 學員防雷口袋卡或檢視講師逐頁腳本。
+      </p>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="statReady">0</div>
+        <div class="stat-label">已完工上線課程</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statMins">0 分</div>
+        <div class="stat-label">累計互動教學時數</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statComing">0</div>
+        <div class="stat-label">規劃籌備中單元</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="filter-bar">
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-btn active" onclick="setFilter('all', this)">全部課程</button>
+      <button class="filter-btn" onclick="setFilter('ready', this)">✅ 已完工上線</button>
+      <button class="filter-btn" onclick="setFilter('一般違規班', this)">一般違規班</button>
+      <button class="filter-btn" onclick="setFilter('酒駕班', this)">酒駕防制班</button>
+      <button class="filter-btn" onclick="setFilter('coming', this)">🚧 籌備中</button>
+    </div>
+    <input type="text" class="search-input" id="searchInput" placeholder="🔍 搜尋課程名稱或關鍵字..." oninput="renderCourses()" />
+  </div>
+
+  <div class="course-grid" id="courseGrid"></div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div>📚 道路交通安全講習數位教材入口網站｜日後新增課程只需在程式碼上方 <code>COURSES</code> 清單加入一筆資料即可自動上線</div>
+    <button class="copy-btn" id="copyUrlBtn" onclick="copyPortalUrl()">🔗 複製入口網站網址</button>
+  </div>
+</footer>
+
+<script>
+/* =========================================================================
+   【日後新增課程專區：COURSES】
+   👉 未來每完成一門新課程，只要在下方陣列複製貼上一筆物件即可！
+   👉 status 設為 "ready" 即會顯示為已上線並啟用按鈕；"coming" 則顯示籌備中。
+   ========================================================================= */
+const COURSES = [
+  {
+    unit: "UNIT 01",
+    icon: "⚖️",
+    title: "2025–2026 交通法規新修正速覽",
+    durationMins: 20,
+    durationLabel: "建議 20 分鐘",
+    audiences: ["一般違規班", "酒駕班"],
+    status: "ready",
+    desc: "聚焦 2025 至 2026 年最新三讀與上路之重大交通修法，以 3D 翻牌估價賽、三大台灣實景地雷蓋章動畫、隔熱紙透光率互動滑桿與壓軸快問快答，幫助民眾快速避開天價罰單、沒入車輛與刑事前科。",
+    highlights: ["毒駕零容忍＆慢車酒毒駕", "無照＆假車牌重罰", "70歲換照＆再犯班延長", "隔熱紙＆駕艙機車", "桃機3分鐘＆雙北微電車"],
+    courseUrl: "https://ntccar01.github.io/traffic-law-2026/",
+    handoutUrl: "https://ntccar01.github.io/traffic-law-2026/2026_學員防雷口袋卡_A4列印版.html",
+    repoUrl: "https://github.com/ntccar01/traffic-law-2026"
+  },
+  {
+    unit: "UNIT 02",
+    icon: "🛡️",
+    title: "交通法令實戰防雷攻略",
+    durationMins: 50,
+    durationLabel: "建議 50 分鐘",
+    audiences: ["一般違規班", "酒駕班"],
+    status: "ready",
+    desc: "深度剖析日常道路上最常誤觸的交通法令、路權優先順序、標誌標線號誌判讀與違規防雷實戰，搭配 50 分鐘互動網頁教材、A4 學員防雷口袋卡與完整講師逐頁腳本。",
+    highlights: ["路權實戰判讀", "標誌標線防雷", "常見違規陷阱破解", "互動課堂檢核"],
+    courseUrl: "https://ntccar01.github.io/traffic-regulations-2026/",
+    handoutUrl: "https://ntccar01.github.io/traffic-regulations-2026/交通法令_學員防雷口袋卡_A4列印版.html",
+    repoUrl: "https://github.com/ntccar01/traffic-regulations-2026"
+  },
+  {
+    unit: "UNIT 03",
+    icon: "👀",
+    title: "防禦駕駛與道路危險感知",
+    durationMins: 0,
+    durationLabel: "規劃中",
+    audiences: ["一般違規班", "酒駕班"],
+    status: "coming",
+    desc: "透過路口視野死角、大型車內輪差、夜間與雨天風險辨識及情境影片互動，培養駕駛人「預見危險、提早避險」的主動防禦習慣。",
+    highlights: ["視野死角與內輪差", "危險感知情境模擬", "無號誌路口防禦"],
+    courseUrl: "",
+    handoutUrl: "",
+    repoUrl: ""
+  },
+  {
+    unit: "UNIT 04",
+    icon: "🚨",
+    title: "交通事故現場處理與肇責分析",
+    durationMins: 0,
+    durationLabel: "規劃中",
+    audiences: ["一般違規班", "酒駕班"],
+    status: "coming",
+    desc: "系統教學事故發生後的「放、撥、劃、移、等」黃金五步驟、初判表與鑑定流程、強制險與第三人責任險理賠實務，避免二次事故與肇事逃逸。",
+    highlights: ["事故處理五步驟", "肇事逃逸紅線", "保險與調解實務"],
+    courseUrl: "",
+    handoutUrl: "",
+    repoUrl: ""
+  }
+];
+
+let currentFilter = 'all';
+
+function updateStats() {
+  const ready = COURSES.filter(c => c.status === 'ready');
+  const coming = COURSES.filter(c => c.status !== 'ready');
+  const mins = ready.reduce((sum, c) => sum + (c.durationMins || 0), 0);
+  document.getElementById('statReady').textContent = ready.length;
+  document.getElementById('statMins').textContent = `${mins} 分`;
+  document.getElementById('statComing').textContent = coming.length;
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCourses();
+}
+
+function renderCourses() {
+  const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+  const list = COURSES.filter(c => {
+    const matchFilter =
+      currentFilter === 'all' ||
+      (currentFilter === 'ready' && c.status === 'ready') ||
+      (currentFilter === 'coming' && c.status !== 'ready') ||
+      c.audiences.includes(currentFilter);
+    const haystack = `${c.unit} ${c.title} ${c.desc} ${c.highlights.join(' ')} ${c.audiences.join(' ')}`.toLowerCase();
+    return matchFilter && (!kw || haystack.includes(kw));
+  });
+
+  const grid = document.getElementById('courseGrid');
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:48px; color:#94a3b8; font-size:1.1rem;">查無符合條件的課程，請嘗試其他篩選或關鍵字。</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(c => {
+    const isReady = c.status === 'ready';
+    const audTags = c.audiences.map(a => `<span class="meta-tag">${a}</span>`).join('');
+    const hlTags = c.highlights.map(h => `<span class="hl-chip"># ${h}</span>`).join('');
+    const actions = isReady
+      ? `
+        <a class="btn-primary" href="${c.courseUrl}" target="_blank" rel="noopener">🚀 進入互動教材</a>
+        ${c.handoutUrl ? `<a class="btn-secondary" href="${c.handoutUrl}" target="_blank" rel="noopener">🖨️ A4 口袋卡</a>` : ''}
+        ${c.repoUrl ? `<a class="btn-ghost" href="${c.repoUrl}" target="_blank" rel="noopener">📁 腳本素材</a>` : ''}
+      `
+      : `<div class="btn-disabled">🚧 課程建置籌備中，敬請期待</div>`;
+
+    return `
+      <article class="course-card ${isReady ? 'ready' : 'coming'}">
+        <div class="card-top">
+          <span class="unit-no">${c.unit}｜${c.durationLabel}</span>
+          <span class="status-pill ${isReady ? 'status-ready' : 'status-coming'}">${isReady ? '✅ 已完工上線' : '🚧 籌備中'}</span>
+        </div>
+        <div class="card-title-row">
+          <div class="card-icon">${c.icon}</div>
+          <div>
+            <h2 class="card-title">${c.title}</h2>
+            <div class="card-meta">${audTags}</div>
+          </div>
+        </div>
+        <p class="card-desc">${c.desc}</p>
+        <div class="highlights">${hlTags}</div>
+        <div class="card-actions">${actions}</div>
+      </article>
+    `;
+  }).join('');
+}
+
+function copyPortalUrl() {
+  const url = window.location.href;
+  navigator.clipboard?.writeText(url).then(() => {
+    const btn = document.getElementById('copyUrlBtn');
+    btn.textContent = '✅ 已複製入口網址！';
+    setTimeout(() => btn.textContent = '🔗 複製入口網站網址', 2200);
+  });
+}
+
+updateStats();
+renderCourses();
+</script>
+</body>
+</html>
