@@ -14,6 +14,9 @@
 2. **UNIT 02｜交通法令實戰防雷攻略（50 分鐘）**
    - 互動教材：[https://ntccar01.github.io/traffic-regulations-2026/](https://ntccar01.github.io/traffic-regulations-2026/)
    - A4 防雷口袋卡：[https://ntccar01.github.io/traffic-regulations-2026/交通法令_學員防雷口袋卡_A4列印版.html](https://ntccar01.github.io/traffic-regulations-2026/交通法令_學員防雷口袋卡_A4列印版.html)
+3. **UNIT 03｜肇事預防與處理實戰攻略（40 分鐘）**
+   - 互動教材：[https://ntccar01.github.io/accident-prevention-2026/](https://ntccar01.github.io/accident-prevention-2026/)
+   - A4 車禍自保急救卡：[https://ntccar01.github.io/accident-prevention-2026/肇事預防與處理_車禍自保急救卡_A4列印版.html](https://ntccar01.github.io/accident-prevention-2026/肇事預防與處理_車禍自保急救卡_A4列印版.html)
 
 ## 🔧 日後新增課程方式
 
