@@ -18,6 +18,9 @@
    - 互動教材：[https://ntccar01.github.io/accident-prevention-2026/](https://ntccar01.github.io/accident-prevention-2026/)
    - A4 車禍自保急救卡：[https://ntccar01.github.io/accident-prevention-2026/肇事預防與處理_車禍自保急救卡_A4列印版.html](https://ntccar01.github.io/accident-prevention-2026/肇事預防與處理_車禍自保急救卡_A4列印版.html)
    - 延伸課 C1《了解「以刑逼民」背後的法律邏輯》（15 分鐘）：[https://ntccar01.github.io/accident-prevention-2026/ext-c1/](https://ntccar01.github.io/accident-prevention-2026/ext-c1/)
+4. **UNIT 04｜車輛簡易保養與故障自救（30–40 分鐘）**
+   - 互動模擬教材：[https://ntccar01.github.io/vehicle-maintenance-2026/](https://ntccar01.github.io/vehicle-maintenance-2026/)
+   - A4 行車前檢查＆拋錨自救口袋卡：[https://ntccar01.github.io/vehicle-maintenance-2026/車輛簡易保養_行車前檢查與拋錨自救口袋卡_A4列印版.html](https://ntccar01.github.io/vehicle-maintenance-2026/車輛簡易保養_行車前檢查與拋錨自救口袋卡_A4列印版.html)
 
 ## 🔧 日後新增課程方式
 
