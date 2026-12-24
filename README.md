@@ -17,6 +17,7 @@
 3. **UNIT 03｜肇事預防與處理實戰攻略（40 分鐘）**
    - 互動教材：[https://ntccar01.github.io/accident-prevention-2026/](https://ntccar01.github.io/accident-prevention-2026/)
    - A4 車禍自保急救卡：[https://ntccar01.github.io/accident-prevention-2026/肇事預防與處理_車禍自保急救卡_A4列印版.html](https://ntccar01.github.io/accident-prevention-2026/肇事預防與處理_車禍自保急救卡_A4列印版.html)
+   - 延伸課 C1《了解「以刑逼民」背後的法律邏輯》（15 分鐘）：[https://ntccar01.github.io/accident-prevention-2026/ext-c1/](https://ntccar01.github.io/accident-prevention-2026/ext-c1/)
 
 ## 🔧 日後新增課程方式
 

@@ -297,6 +297,19 @@
     transition: all 0.2s;
   }
   .btn-secondary:hover { background: var(--amber); color: #0b1120; }
+  .btn-ext {
+    text-decoration: none;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(236, 72, 153, 0.22));
+    color: #f3e8ff;
+    border: 1px solid rgba(192, 132, 252, 0.55);
+    font-weight: 900;
+    font-size: 0.92rem;
+    padding: 11px 14px;
+    border-radius: 12px;
+    transition: all 0.2s;
+  }
+  .btn-ext:hover { background: linear-gradient(135deg, #9333ea, #db2777); color: #fff; transform: translateY(-1px); }
   .btn-ghost {
     text-decoration: none;
     text-align: center;
@@ -913,7 +926,10 @@ const COURSES = [
     highlights: ["防禦盲點＆內輪差", "肇事逃逸紅線", "放撥拍移等＆國道保命", "2026強制險300萬", "和解3大自保紅線"],
     courseUrl: "https://ntccar01.github.io/accident-prevention-2026/",
     handoutUrl: "https://ntccar01.github.io/accident-prevention-2026/肇事預防與處理_車禍自保急救卡_A4列印版.html",
-    repoUrl: "https://github.com/ntccar01/accident-prevention-2026"
+    repoUrl: "https://github.com/ntccar01/accident-prevention-2026",
+    extCourses: [
+      { label: "📖 延伸課：以刑逼民", url: "https://ntccar01.github.io/accident-prevention-2026/ext-c1/" }
+    ]
   },
   {
     unit: "UNIT 04",
@@ -971,10 +987,12 @@ function renderCourses() {
     const isReady = c.status === 'ready';
     const audTags = c.audiences.map(a => `<span class="meta-tag">${a}</span>`).join('');
     const hlTags = c.highlights.map(h => `<span class="hl-chip"># ${h}</span>`).join('');
+    const extBtns = (c.extCourses || []).map(ex => `<a class="btn-ext" href="${ex.url}" target="_blank" rel="noopener">${ex.label}</a>`).join('');
     const actions = isReady
       ? `
         <a class="btn-primary" href="${c.courseUrl}" target="_blank" rel="noopener">🚀 進入互動教材</a>
         ${c.handoutUrl ? `<a class="btn-secondary" href="${c.handoutUrl}" target="_blank" rel="noopener">🖨️ A4 口袋卡</a>` : ''}
+        ${extBtns}
         ${c.repoUrl ? `<a class="btn-ghost" href="${c.repoUrl}" target="_blank" rel="noopener">📁 腳本素材</a>` : ''}
       `
       : `<div class="btn-disabled">🚧 課程建置籌備中，敬請期待</div>`;
