@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>道安講習｜現場即時手機投票</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #111c33;
+    --border: #2a3b5c;
+    --amber: #f59e0b;
+    --teal: #14b8a6;
+    --green: #22c55e;
+    --red: #ef4444;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: radial-gradient(circle at top, #172554 0%, var(--bg) 62%);
+    color: var(--text);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+  }
+  .wrap {
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: rgba(17, 28, 51, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 14px;
+  }
+  .brand { font-weight: 900; font-size: 1rem; color: #fde047; }
+  .status-pill {
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.16);
+    color: #fde68a;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+  }
+  .status-pill.ok { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.5); }
+  .status-pill.err { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.5); }
+
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+  .unit-tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: #5eead4;
+    background: rgba(20, 184, 166, 0.16);
+    border: 1px solid rgba(45, 212, 191, 0.4);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .q-title {
+    font-size: 1.28rem;
+    font-weight: 900;
+    line-height: 1.48;
+    color: #ffffff;
+  }
+  .opts { display: flex; flex-direction: column; gap: 12px; }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    background: #182744;
+    color: #f8fafc;
+    border: 2px solid #334155;
+    border-radius: 14px;
+    padding: 16px 16px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.45;
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.2s, background 0.2s;
+  }
+  .opt-btn:active { transform: scale(0.98); }
+  .opt-btn:hover:not(:disabled) { border-color: var(--amber); background: #1e3154; }
+  .opt-btn:disabled { cursor: default; opacity: 0.65; }
+  .opt-btn.picked {
+    opacity: 1 !important;
+    border-color: var(--green);
+    background: rgba(34, 197, 94, 0.2);
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
+  }
+
+  .voted-banner {
+    display: none;
+    background: rgba(34, 197, 94, 0.16);
+    border: 1.5px solid rgba(74, 222, 128, 0.5);
+    color: #bbf7d0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.96rem;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .voted-banner.show { display: block; }
+
+  .waiting-box {
+    text-align: center;
+    padding: 28px 12px;
+    color: #cbd5e1;
+    line-height: 1.6;
+  }
+  .spinner {
+    width: 36px; height: 36px;
+    border: 4px solid rgba(56, 189, 248, 0.25);
+    border-top-color: #38bdf8;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .room-input-row { display: flex; gap: 8px; margin-top: 10px; }
+  .room-input {
+    flex: 1;
+    background: #0f172a;
+    color: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  .join-btn {
+    background: var(--amber);
+    color: #0b1120;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .foot {
+    margin-top: auto;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding-top: 8px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="brand">📱 道安講習｜即時投票</div>
+      <div class="status-pill" id="statusPill">🟡 連線中…</div>
+    </div>
+
+    <div class="card" id="mainCard">
+      <div class="waiting-box" id="waitBox">
+        <div class="spinner"></div>
+        <div id="waitMsg" style="font-weight:800; font-size:1.05rem;">正在連線至教室題目…</div>
+        <div style="font-size:0.86rem; color:#94a3b8; margin-top:6px;" id="roomHint"></div>
+      </div>
+
+      <div id="pollArea" style="display:none; flex-direction:column; gap:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="unit-tag" id="unitTag">道安講習</span>
+          <span style="font-size:0.82rem; color:#94a3b8; font-weight:800;" id="roomBadge">房間 ----</span>
+        </div>
+        <div class="q-title" id="qTitle"></div>
+        <div class="opts" id="optsWrap"></div>
+        <div class="voted-banner" id="votedBanner">✅ 已送出您的投票！請看教室大螢幕即時結果（講師切換下一題時，本頁會自動更新）。</div>
+      </div>
+
+      <div id="noRoomBox" style="display:none;">
+        <div style="font-weight:900; font-size:1.1rem; color:#fde047; margin-bottom:6px;">請輸入教室大螢幕上的 4 碼房間代碼</div>
+        <div style="font-size:0.9rem; color:#cbd5e1;">或直接用手機相機掃描大螢幕上的 QR Code 即可進入。</div>
+        <div class="room-input-row">
+          <input class="room-input" id="roomInput" maxlength="6" placeholder="例如 K7M2" />
+          <button class="join-btn" onclick="joinManualRoom()">進入</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">匿名投票・免登入｜每題每人限投一票</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js'"></script>
+  <script>
+    const BROKERS = [
+      'wss://broker.emqx.io:8084/mqtt',
+      'wss://broker.hivemq.com:8884/mqtt'
+    ];
+    const params = new URLSearchParams(location.search);
+    const room = (params.get('room') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const brokerParam = parseInt(params.get('b') || '0', 10);
+    let brokerIdx = (brokerParam >= 0 && brokerParam < BROKERS.length) ? brokerParam : 0;
+
+    function getVoterId() {
+      let id = localStorage.getItem('rs_voter_id');
+      if (!id) {
+        id = 'v_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        localStorage.setItem('rs_voter_id', id);
+      }
+      return id;
+    }
+    const voterId = getVoterId();
+
+    function setStatus(cls, text) {
+      const el = document.getElementById('statusPill');
+      el.className = 'status-pill ' + cls;
+      el.textContent = text;
+    }
+
+    function joinManualRoom() {
+      const val = document.getElementById('roomInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!val) return;
+      location.href = `${location.pathname}?room=${encodeURIComponent(val)}`;
+    }
+
+    if (!room) {
+      document.getElementById('waitBox').style.display = 'none';
+      document.getElementById('noRoomBox').style.display = 'block';
+      setStatus('', '請輸入房號');
+    } else {
+      document.getElementById('roomHint').textContent = `教室房間代碼：${room}`;
+      document.getElementById('roomBadge').textContent = `房間 ${room}`;
+      connectMqtt(brokerIdx, false);
+    }
+
+    let client = null;
+    let currentState = null;
+
+    function connectMqtt(idx, triedFallback) {
+      if (typeof mqtt === 'undefined') {
+        setTimeout(() => connectMqtt(idx, triedFallback), 300);
+        return;
+      }
+      setStatus('', '🟡 連線中…');
+      const url = BROKERS[idx];
+      let connected = false;
+      const fallbackTimer = setTimeout(() => {
+        if (!connected && !triedFallback) {
+          try { client && client.end(true); } catch (e) {}
+          connectMqtt((idx + 1) % BROKERS.length, true);
+        }
+      }, 5000);
+
+      client = mqtt.connect(url, {
+        clientId: 'rs_stu_' + Math.random().toString(36).slice(2, 10),
+        clean: true,
+        connectTimeout: 5000,
+        reconnectPeriod: 3000
+      });
+
+      const stateTopic = `ntccar01/road-safety/v1/${room}/state`;
+      const voteTopic = `ntccar01/road-safety/v1/${room}/vote`;
+
+      client.on('connect', () => {
+        connected = true;
+        clearTimeout(fallbackTimer);
+        setStatus('ok', '🟢 已連線');
+        client.subscribe(stateTopic, { qos: 0 });
+      });
+
+      client.on('message', (topic, payload) => {
+        if (topic !== stateTopic) return;
+        try {
+          const data = JSON.parse(payload.toString());
+          if (!data || !data.q || !Array.isArray(data.opts)) return;
+          currentState = data;
+          renderQuestion(data, voteTopic);
+        } catch (e) {}
+      });
+
+      client.on('error', () => {
+        setStatus('err', '🔴 連線異常');
+      });
+
+      client.on('offline', () => {
+        setStatus('', '🟡 重新連線中…');
+      });
+    }
+
+    function voteKey(st) {
+      return `rs_voted_${room}_${st.pollIdx}_${st.roundId || 1}`;
+    }
+
+    function renderQuestion(st, voteTopic) {
+      document.getElementById('waitBox').style.display = 'none';
+      const area = document.getElementById('pollArea');
+      area.style.display = 'flex';
+      document.getElementById('unitTag').textContent = st.unit || '道安講習即時民調';
+      document.getElementById('qTitle').textContent = st.q;
+
+      const pickedStr = localStorage.getItem(voteKey(st));
+      const pickedIdx = pickedStr !== null ? parseInt(pickedStr, 10) : -1;
+
+      const wrap = document.getElementById('optsWrap');
+      wrap.innerHTML = st.opts.map((opt, idx) => {
+        const label = typeof opt === 'string' ? opt : opt.label;
+        const isPicked = pickedIdx === idx;
+        return `<button class="opt-btn ${isPicked ? 'picked' : ''}" ${pickedIdx >= 0 ? 'disabled' : ''} data-idx="${idx}">${isPicked ? '✅ ' : ''}${escapeHtml(label)}</button>`;
+      }).join('');
+
+      wrap.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.idx, 10);
+          if (localStorage.getItem(voteKey(st)) !== null) return;
+          localStorage.setItem(voteKey(st), String(idx));
+          const msg = JSON.stringify({
+            pollIdx: st.pollIdx,
+            optIdx: idx,
+            roundId: st.roundId || 1,
+            voterId: voterId
+          });
+          client.publish(voteTopic, msg, { qos: 0 });
+          renderQuestion(st, voteTopic);
+        });
+      });
+
+      document.getElementById('votedBanner').classList.toggle('show', pickedIdx >= 0);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+  </script>
+</body>
+</html>
