@@ -21,6 +21,9 @@
 4. **UNIT 04｜車輛簡易保養與故障自救（30–40 分鐘）**
    - 互動模擬教材：[https://ntccar01.github.io/vehicle-maintenance-2026/](https://ntccar01.github.io/vehicle-maintenance-2026/)
    - A4 行車前檢查＆拋錨自救口袋卡：[https://ntccar01.github.io/vehicle-maintenance-2026/車輛簡易保養_行車前檢查與拋錨自救口袋卡_A4列印版.html](https://ntccar01.github.io/vehicle-maintenance-2026/車輛簡易保養_行車前檢查與拋錨自救口袋卡_A4列印版.html)
+5. **UNIT 05｜駕駛道德與防禦駕駛（30–40 分鐘）**
+   - 互動教學教材：[https://ntccar01.github.io/driving-ethics-2026/](https://ntccar01.github.io/driving-ethics-2026/)
+   - A4 駕駛道德與防禦駕駛安全自保卡：[https://ntccar01.github.io/driving-ethics-2026/駕駛道德_防禦駕駛與安全自保卡_A4列印版.html](https://ntccar01.github.io/driving-ethics-2026/駕駛道德_防禦駕駛與安全自保卡_A4列印版.html)
 
 ## 🔧 日後新增課程方式
 
