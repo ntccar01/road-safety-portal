@@ -725,6 +725,9 @@
 </header>
 
 <main>
+  <div id="offlineNotice" style="display:none; margin-bottom:14px; background:rgba(34,197,94,0.16); border:1.5px solid rgba(74,222,128,0.5); color:#bbf7d0; padding:10px 16px; border-radius:12px; font-size:0.95rem; font-weight:800;">
+    💻 本機離線模式已自動啟用：所有「進入互動教材」、「A4 口袋卡」與「延伸課」按鈕均已切換為本機檔案路徑，免網路即可一鍵上課！
+  </div>
   <div class="filter-bar">
     <div class="filter-tabs" id="filterTabs">
       <button class="filter-btn active" onclick="setFilter('all', this)">全部課程</button>
@@ -897,7 +900,9 @@ const COURSES = [
     desc: "聚焦 2025 至 2026 年最新三讀與上路之重大交通修法，以 3D 翻牌估價賽、三大台灣實景地雷蓋章動畫、隔熱紙透光率互動滑桿與壓軸快問快答，幫助民眾快速避開天價罰單、沒入車輛與刑事前科。",
     highlights: ["毒駕零容忍＆慢車酒毒駕", "無照＆假車牌重罰", "70歲換照＆再犯班延長", "隔熱紙＆駕艙機車", "桃機3分鐘＆雙北微電車"],
     courseUrl: "https://ntccar01.github.io/traffic-law-2026/",
+    localCourseUrl: "../0交通法規新修正/index.html",
     handoutUrl: "https://ntccar01.github.io/traffic-law-2026/2026_學員防雷口袋卡_A4列印版.html",
+    localHandoutUrl: "../0交通法規新修正/2026_學員防雷口袋卡_A4列印版.html",
     repoUrl: "https://github.com/ntccar01/traffic-law-2026"
   },
   {
@@ -911,7 +916,9 @@ const COURSES = [
     desc: "深度剖析日常道路上最常誤觸的交通法令、路權優先順序、標誌標線號誌判讀與違規防雷實戰，搭配 50 分鐘互動網頁教材、A4 學員防雷口袋卡與完整講師逐頁腳本。",
     highlights: ["路權實戰判讀", "標誌標線防雷", "常見違規陷阱破解", "互動課堂檢核"],
     courseUrl: "https://ntccar01.github.io/traffic-regulations-2026/",
+    localCourseUrl: "../１交通法令/index.html",
     handoutUrl: "https://ntccar01.github.io/traffic-regulations-2026/交通法令_學員防雷口袋卡_A4列印版.html",
+    localHandoutUrl: "../１交通法令/交通法令_學員防雷口袋卡_A4列印版.html",
     repoUrl: "https://github.com/ntccar01/traffic-regulations-2026"
   },
   {
@@ -925,10 +932,12 @@ const COURSES = [
     desc: "已完成前兩門課去重並全面更新至 2026 最新實務！涵蓋 4 大致命盲點翻牌、肇事逃逸 3 大地雷與 2026/11 大法庭見解、「放・撥・拍・移・等」互動排序、國道保命、事故後 6 節點時間軸、2026/07 強制險 300 萬大升級與和解 3 大紅線。",
     highlights: ["防禦盲點＆內輪差", "肇事逃逸紅線", "放撥拍移等＆國道保命", "2026強制險300萬", "和解3大自保紅線"],
     courseUrl: "https://ntccar01.github.io/accident-prevention-2026/",
+    localCourseUrl: "../2肇事預防與處理/index.html",
     handoutUrl: "https://ntccar01.github.io/accident-prevention-2026/肇事預防與處理_車禍自保急救卡_A4列印版.html",
+    localHandoutUrl: "../2肇事預防與處理/肇事預防與處理_車禍自保急救卡_A4列印版.html",
     repoUrl: "https://github.com/ntccar01/accident-prevention-2026",
     extCourses: [
-      { label: "📖 延伸課：以刑逼民", url: "https://ntccar01.github.io/accident-prevention-2026/ext-c1/" }
+      { label: "📖 延伸課：以刑逼民", url: "https://ntccar01.github.io/accident-prevention-2026/ext-c1/", localUrl: "../21肇事處理延伸課程/index.html" }
     ]
   },
   {
@@ -942,7 +951,9 @@ const COURSES = [
     desc: "打破「保養＝只換機油」迷思！以 5 大全新動手模擬器打造沉浸課堂：引擎室五油三水熱點巡檢、儀表板亮燈急診室、輪胎出廠年份解碼＆胎壓滑桿、跨接救車接線＆備胎對角鎖螺帽模擬、車內除霧中控台與延伸影片。",
     highlights: ["五油三水熱點巡檢", "儀表板亮燈急診", "輪胎DOT解碼＆胎壓", "跨接救車＆換備胎", "車內除霧中控台"],
     courseUrl: "https://ntccar01.github.io/vehicle-maintenance-2026/",
+    localCourseUrl: "../3車輛簡易保養/index.html",
     handoutUrl: "https://ntccar01.github.io/vehicle-maintenance-2026/車輛簡易保養_行車前檢查與拋錨自救口袋卡_A4列印版.html",
+    localHandoutUrl: "../3車輛簡易保養/車輛簡易保養_行車前檢查與拋錨自救口袋卡_A4列印版.html",
     repoUrl: "https://github.com/ntccar01/vehicle-maintenance-2026"
   },
   {
@@ -997,17 +1008,26 @@ function renderCourses() {
     return;
   }
 
+  const isLocalFile = window.location.protocol === 'file:';
+  const offNotice = document.getElementById('offlineNotice');
+  if (offNotice) offNotice.style.display = isLocalFile ? 'block' : 'none';
+
   grid.innerHTML = list.map(c => {
     const isReady = c.status === 'ready';
     const audTags = c.audiences.map(a => `<span class="meta-tag">${a}</span>`).join('');
     const hlTags = c.highlights.map(h => `<span class="hl-chip"># ${h}</span>`).join('');
-    const extBtns = (c.extCourses || []).map(ex => `<a class="btn-ext" href="${ex.url}" target="_blank" rel="noopener">${ex.label}</a>`).join('');
+    const courseHref = (isLocalFile && c.localCourseUrl) ? c.localCourseUrl : c.courseUrl;
+    const handoutHref = (isLocalFile && c.localHandoutUrl) ? c.localHandoutUrl : c.handoutUrl;
+    const extBtns = (c.extCourses || []).map(ex => {
+      const exHref = (isLocalFile && ex.localUrl) ? ex.localUrl : ex.url;
+      return `<a class="btn-ext" href="${exHref}" target="_blank" rel="noopener">${ex.label}</a>`;
+    }).join('');
     const actions = isReady
       ? `
-        <a class="btn-primary" href="${c.courseUrl}" target="_blank" rel="noopener">🚀 進入互動教材</a>
-        ${c.handoutUrl ? `<a class="btn-secondary" href="${c.handoutUrl}" target="_blank" rel="noopener">🖨️ A4 口袋卡</a>` : ''}
+        <a class="btn-primary" href="${courseHref}" target="_blank" rel="noopener">🚀 進入互動教材</a>
+        ${handoutHref ? `<a class="btn-secondary" href="${handoutHref}" target="_blank" rel="noopener">🖨️ A4 口袋卡</a>` : ''}
         ${extBtns}
-        ${c.repoUrl ? `<a class="btn-ghost" href="${c.repoUrl}" target="_blank" rel="noopener">📁 腳本素材</a>` : ''}
+        ${(!isLocalFile && c.repoUrl) ? `<a class="btn-ghost" href="${c.repoUrl}" target="_blank" rel="noopener">📁 腳本素材</a>` : ''}
       `
       : `<div class="btn-disabled">🚧 課程建置籌備中，敬請期待</div>`;
 
